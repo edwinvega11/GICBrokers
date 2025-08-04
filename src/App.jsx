@@ -1,30 +1,22 @@
-import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
-import Login from "./pages/Login";
-import Home from "./pages/Home";
-import Register from "./pages/Register";
-import Dashboard from "./pages/Dashboard";
+import React from "react";
 import Navbar from "./components/Navbar";
-import Edit from "./pages/Edit";
-import User from "./pages/User";
-import Notfound from "./pages/Notfound";
-import Users from "./pages/Users";
+import Hero from "./components/Hero";
+import About from "./components/About";
+import HowItWorks from "./components/HowItWorks";
+import WhyChooseUs from "./components/WhyChooseUs";
+import Contact from "./components/Contact";
+import Footer from "./components/Footer";
 
 function App() {
   return (
-    <Router>
+    <div className="min-h-screen bg-black text-white">
       <Navbar />
-      <Routes>
-        <Route index element={<Home />} />
-        <Route path="/login" element={<Login />} />
-        <Route path="/register" element={<Register />} />
-        <Route path="/profile" element={<Dashboard />} />
-        <Route path="/profile/edit" element={<Edit />} />
-        <Route path="/users" element={<Users />} />
-        <Route path="/users/:username" element={<User />} />
-        {/* <Route path="/404" element={<Notfound />} /> */}
-        <Route path="*" element={<Notfound />} />
-      </Routes>
-    </Router>
+      <Hero />
+      <WhyChooseUs />
+      <HowItWorks />
+      <About />
+      <Footer />
+    </div>
   );
 }
 
